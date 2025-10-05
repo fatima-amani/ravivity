@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravivity International Private Limited - Strategic Financial Advisory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        :root {
+            --navy: #0a192f;
+            --gold: #FFD700;
+            --off-white: #F5F5F5;
+            --light-slate: #ccd6f6;
+            --text-navy: #0a192f;
+            --gold-text: #b89b3c;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-navy);
+        }
+
+        .tracked-widest {
+            letter-spacing: 0.3em;
+        }
+
+        .hero-bg {
+            background-color: var(--navy);
+            color: var(--off-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-shape {
+            position: absolute;
+            top: -20%;
+            left: -15%;
+            width: 140%;
+            height: 140%;
+            opacity: 0.05;
+            transform: rotate(15deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .section {
+            padding: 6rem 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section {
+                padding: 8rem 2rem;
+            }
+        }
+        
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--navy);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Animation for elements revealing on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body x-data="{}" class="antialiased">
+
+    <!-- HEADER & NAVIGATION -->
+    <header x-data="{ scrolled: false }" @scroll.window="scrolled = (window.scrollY > 50)" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="flex items-center space-x-2">
+                <img src="logo.png" alt="RAVIVITY Logo" width="32" height="32">
+                <span class="text-xl font-bold" style="color: #002C75;">RAVIVITY</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 font-semibold" style="color: #002C75;">
+                <a href="#about" class="hover:text-gold transition-colors" style="color: #002C75;">About</a>
+                <a href="#services" class="hover:text-gold transition-colors" style="color: #002C75;">Services</a>
+                <a href="#analysis" class="hover:text-gold transition-colors" style="color: #002C75;">Market Analysis</a>
+                <a href="#contact" class="hover:text-gold transition-colors" style="color: #002C75;">Contact</a>
+            </nav>
+            <!-- Mobile Menu can be added here if needed -->
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SECTION 1: HERO -->
+        <section id="hero" class="hero-bg min-h-screen flex flex-col justify-center items-center text-center p-4">
+            <svg class="hero-bg-shape" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,0 L50,0 L100,50 L50,100 L0,100 Z" fill="var(--gold)" />
+                <path d="M50,0 L100,0 L100,50 Z" fill="var(--gold)" style="opacity: 0.5;" />
+            </svg>
+            <div class="relative z-10 flex flex-col items-center justify-center h-full">
+                 <h1 class="text-5xl md:text-8xl font-black tracking-wider reveal">RAVIVITY</h1>
+                 <h2 class="text-lg md:text-2xl font-light tracked-widest mt-2 reveal" style="transition-delay: 200ms;">INTERNATIONAL PRIVATE LIMITED</h2>
+                 <div class="w-24 h-px bg-gold my-12 reveal" style="transition-delay: 400ms;"></div>
+                 <div class="space-y-3 text-lg md:text-xl font-semibold reveal" style="transition-delay: 600ms;">
+                    <h3>FINANCING VISION.</h3>
+                    <h3>DRIVING VENTURES.</h3>
+                    <h3>POWERING GROWTH.</h3>
+                 </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ABOUT US -->
+        <section id="about" class="section bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold">The Nexus of Capital and Capability.</h2>
+                    <p class="text-xl md:text-2xl font-semibold gold-text mt-2">Who We Are</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="reveal" style="transition-delay: 200ms;">
+                        <h3 class="text-2xl font-bold mb-4 border-b-2 border-gold pb-2">Strategic Advisory</h3>
+                        <p class="mb-6">
+                            We are not just consultants; we are architects of <strong class="font-semibold">exponential value</strong>. Ravivity International is a strategic financial and investment banking advisory firm operating with a <strong class="font-semibold">global network</strong> of elite investors and financiers.
+                        </p>
+                        <p class="italic">We partner with the <strong class="font-semibold">future-proof founders</strong> and established corporate leaders of tomorrow, cutting through complexity to deliver actionable strategies in investment readiness, capital strategy, M&A, and deal execution.</p>
+                    </div>
+                    <div class="reveal" style="transition-delay: 400ms;">
+                        <h3 class="text-2xl font-bold mb-4 border-b-2 border-gold pb-2">The Operator Mindset</h3>
+                        <p class="mb-6">
+                            Our commitment extends <strong class="font-semibold">beyond the advice</strong>. Ravivity actively operates, manages, and drives growth through strategic ventures and partnerships. This duality—Advisor and Operator—gives us an unparalleled edge.
+                        </p>
+                        <div class="flex items-start space-x-4">
+                             <svg class="w-10 h-10 gold-text flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                             <p><strong class="font-semibold">Venture Partnerships:</strong> We don't just analyze the market—<strong class="font-semibold">we are shaping it</strong> by investing our expertise and capital into promising organizations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SERVICES -->
+        <section id="services" class="section">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12 reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold">Our Mandate.</h2>
+                    <p class="text-xl md:text-2xl font-semibold gold-text mt-2">Empowering Your Next Financial Leap.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal">
+                         <h3 class="font-bold text-lg">INVESTMENT READINESS</h3>
+                         <p class="font-semibold text-sm gold-text mb-2">The Blueprint for Capital.</p>
+                         <p class="text-sm">We refine your model, optimize your pitch, and structure your financials to make you an irresistible investment opportunity.</p>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                         <h3 class="font-bold text-lg">CAPITAL STRATEGY</h3>
+                         <p class="font-semibold text-sm gold-text mb-2">Fundraising, Redefined.</p>
+                         <p class="text-sm">We determine the optimal mix of equity, debt, and alternative financing tailored to your growth trajectory and valuation goals.</p>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal" style="transition-delay: 400ms;">
+                         <h3 class="font-bold text-lg">M&A & DIVESTITURE</h3>
+                         <p class="font-semibold text-sm gold-text mb-2">Engineered Synergy.</p>
+                         <p class="text-sm">Strategic mergers, acquisitions, and asset divestitures executed with surgical precision to unlock hidden value.</p>
+                    </div>
+                    <!-- Service Card 4 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal" style="transition-delay: 600ms;">
+                         <h3 class="font-bold text-lg">DEAL EXECUTION</h3>
+                         <p class="font-semibold text-sm gold-text mb-2">Closing the Future.</p>
+                         <p class="text-sm">From term sheet to due diligence, we manage the complexity, allowing you to focus on your core business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE ANALYSIS -->
+        <section id="analysis" class="section bg-white">
+             <div class="container mx-auto px-6 flex flex-col items-center">
+                 <div class="text-center mb-12 reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold">Interactive Analysis.</h2>
+                    <p class="text-xl md:text-2xl font-semibold gold-text mt-2">Get an AI-Powered Market Snapshot.</p>
+                </div>
+                <div class="w-full max-w-4xl mx-auto reveal" style="transition-delay: 200ms;">
+                    <p class="text-center mb-6">Enter an industry or sector to get a high-level analysis of current market opportunities, powered by Gemini. This tool provides a glimpse into the strategic insights we offer our clients.</p>
+                    <div class="w-full mb-4 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
+                        <input type="text" id="industry-input" placeholder="e.g., 'Fintech in Southeast Asia' or 'Renewable Energy'" class="flex-grow p-4 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold-text focus:border-transparent transition">
+                        <button id="analyze-button" class="bg-navy text-white font-bold py-4 px-8 rounded-lg hover:bg-opacity-90 transition-transform transform hover:scale-105">
+                            ✨ Analyze Opportunities
+                        </button>
+                    </div>
+                    <div id="result-container" class="w-full mt-6 p-8 bg-gray-50 border border-gray-200 rounded-lg min-h-[200px] flex items-center justify-center transition-all duration-300">
+                        <div id="loading-spinner" class="hidden loader"></div>
+                        <p id="placeholder-text" class="text-gray-400">Your market analysis will appear here...</p>
+                        <div id="analysis-result" class="text-sm md:text-base leading-relaxed"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2 text-center">Analysis is AI-generated via Google Search and for illustrative purposes only.</p>
+                </div>
+             </div>
+        </section>
+
+        <!-- SECTION 5: CONTACT -->
+        <section id="contact" class="section bg-navy text-off-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold">Connect With The Firm.</h2>
+                    <p class="text-xl md:text-2xl font-semibold text-gold mt-2">Let's Build the Future Together.</p>
+                </div>
+                 <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+                    <div class="reveal">
+                        <h3 class="font-bold tracking-widest text-sm text-gray-400 mb-2">ADDRESS</h3>
+                        <p class="text-sm">9th Floor, PS Arcadia Central, 4A Camac Street, Kankaria Estates, Elgin, Kolkata - 700016</p>
+                    </div>
+                     <div class="reveal" style="transition-delay: 200ms;">
+                        <h3 class="font-bold tracking-widest text-sm text-gray-400 mb-2">EMAIL</h3>
+                        <p class="text-sm"><a href="mailto:sales@ravivity.com" class="hover:text-gold transition-colors">sales@ravivity.com</a></p>
+                    </div>
+                     <div class="reveal" style="transition-delay: 400ms;">
+                        <h3 class="font-bold tracking-widest text-sm text-gray-400 mb-2">WEB</h3>
+                        <p class="text-sm"><a href="http://www.ravivity.com" target="_blank" class="hover:text-gold transition-colors">www.ravivity.com</a></p>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-6">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>&copy; <span id="current-year"></span> Ravivity International Private Limited. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- Intersection Observer for animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        revealElements.forEach(el => observer.observe(el));
+
+        // --- Gemini API Call ---
+        const analyzeButton = document.getElementById('analyze-button');
+        const industryInput = document.getElementById('industry-input');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const placeholderText = document.getElementById('placeholder-text');
+        const analysisResult = document.getElementById('analysis-result');
+
+        analyzeButton.addEventListener('click', async () => {
+            const industry = industryInput.value;
+            if (!industry.trim()) {
+                analysisResult.innerHTML = `<p class="text-red-500">Please enter an industry or sector to analyze.</p>`;
+                return;
+            }
+
+            placeholderText.classList.add('hidden');
+            analysisResult.innerHTML = '';
+            loadingSpinner.classList.remove('hidden');
+            analyzeButton.disabled = true;
+            analyzeButton.classList.add('opacity-50', 'cursor-not-allowed');
+
+            try {
+                const generatedText = await callGeminiWithBackoff(industry);
+                analysisResult.innerHTML = generatedText.replace(/\n/g, '<br>');
+            } catch (error) {
+                console.error("Error fetching Gemini response:", error);
+                analysisResult.innerHTML = `<p class="text-red-500">An error occurred while generating the analysis. Please try again.</p>`;
+            } finally {
+                loadingSpinner.classList.add('hidden');
+                analyzeButton.disabled = false;
+                analyzeButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        });
+
+        async function callGeminiWithBackoff(userQuery) {
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            const systemPrompt = "You are a world-class senior market analyst at Ravivity International, an elite investment banking and strategic advisory firm. Your clients are discerning Gen Z entrepreneurs, startup founders, and young corporate leaders. Your tone must be professional, insightful, and aspirational. Provide a concise, single-paragraph summary of the key market opportunities and growth drivers for the user-provided industry. Focus on actionable insights that would be valuable to someone looking for strategic financial advice.";
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            let attempts = 0;
+            const maxAttempts = 5;
+            let delay = 1000;
+
+            while (attempts < maxAttempts) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            return candidate.content.parts[0].text;
+                        } else {
+                           throw new Error("Invalid response structure from API.");
+                        }
+                    } else if (response.status === 429 || response.status >= 500) {
+                        // Retry with backoff
+                        console.warn(`API request failed with status ${response.status}. Retrying in ${delay}ms...`);
+                    } else {
+                        // Don't retry on other client errors
+                        throw new Error(`API request failed with status: ${response.status}`);
+                    }
+                } catch (error) {
+                    console.error(`Attempt ${attempts + 1} failed:`, error);
+                }
+
+                attempts++;
+                if (attempts < maxAttempts) {
+                  await new Promise(resolve => setTimeout(resolve, delay));
+                  delay *= 2; // Exponential backoff
+                }
+            }
+            throw new Error(`Failed to get a response from the API after ${maxAttempts} attempts.`);
+        }
+    </script>
+
+</body>
+</html>
